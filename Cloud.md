@@ -92,5 +92,11 @@
 <td>API Management</td>
 <td>Apigee</td>
 </tr>
+<tr>
+<td>파일저장소</td>
+<td>Elastic File System</td>
+<td>Files, One Drive</td>
+<td>Filestore, Google Drive</td>
+</tr>
 </tbody>
 </table>
