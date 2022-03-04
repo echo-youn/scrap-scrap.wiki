@@ -64,7 +64,7 @@
 </tr>
 <tr>
 <td>pub/sub</td>
-<td>&nbsp;</td>
+<td>Amazon EventBridge</td>
 <td>Azure Service Bus, Azure Event Hubs</td>
 <td>Cloud Pub/Sub</td>
 </tr>
