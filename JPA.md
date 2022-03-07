@@ -191,3 +191,6 @@ public class BooksImpl implements Books {
 
 <!-- 첨부 끝 -->
 출처: https://mommoo.tistory.com/92 [개발자로 홀로 서기]
+
+# JPA RR and JPA Propagation (1)
+https://jojoldu.tistory.com/515
