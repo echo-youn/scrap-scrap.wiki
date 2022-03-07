@@ -19,7 +19,7 @@ transaction begin, commit을 자동 수행해준다.
 그렇기에, 많은 보일러코드를 줄 일 수 있기 때문에, 아래와 같이 편리하게 코드를 작성할 수 있습니다.
 
 Note. 문제 상황을 억지로 만들기 위해 코드 효율성이 좋지 않을 수 있습니다.
-
+```
 public class BooksImpl implements Books {
   @Transactional
   public void addBook(String bookName) {
@@ -28,10 +28,11 @@ public class BooksImpl implements Books {
     book.setFlag(true);
   }
 }
+```
  
 
 문제는 예시에서 쓴 addBook 메서드를 Books 클래스 내부에서 사용할 때 발생 할 수 있습니다.
-
+```
 public class BooksImpl implements Books {
   public void addBooks(List<String> bookNames) {
     bookNames.forEach(bookName -> this.addBook(bookName));
@@ -44,7 +45,7 @@ public class BooksImpl implements Books {
     book.setFlag(true);
   }
 }
- 
+```
 
 혹시, addBooks 메서드를 사용할 때, 어떤것이 문제가 될 수 있는지 예상이 가시나요?
 
@@ -86,7 +87,7 @@ SpringBoot 는 기본적으로 바이트 코드 생성 이 선택됩니다. 그�
  
 
 원리는 이렇습니다. 프록시 객체로 우리가 만든 메서드를 한번 감싸서, 메서드 위 아래로 코드를 삽입 해줍니다.
-
+```
 public class BooksProxy {
   private final Books books;
   private final TransactonManager manager = TransactionManager.getInstance();
@@ -105,7 +106,7 @@ public class BooksProxy {
     }
   }
 }
- 
+```
 
 그렇기에, 우리는 BooksImpl 자료형을 사용 할 때, 스프링이 제공하는 BooksProxy 객체를 사용하게 되며,
 
@@ -116,6 +117,7 @@ BooksProxy 객체가 제공하는 addBook 메서드를 사용해야만 transacti
 @Transactonal 이 수행되지 않은 이유.
 다시 아래의 예제를 살펴봅니다.
 
+```
 public class BooksImpl implements Books {
   public void addBooks(List<String> bookNames) {
     bookNames.forEach(bookName -> this.addBook(bookName));
@@ -128,7 +130,7 @@ public class BooksImpl implements Books {
     book.setFlag(true);
   }
 }
- 
+```
 
 BooksProxy 가 addBooks 메서드를 수행하면, 아래와 같은 순서로 작동됩니다.
 
@@ -147,6 +149,7 @@ BooksProxy::addBooks -> BooksImpl::Book
 
 하지만 만약 굳이 사용해야 겠다면, 의존성 주입을 이용하여 Proxy 인스턴스를 자체적으로 가져와 사용하는 방법이 있습니다.
 
+```
 @Service
 public class BooksImpl implements Books {
   @Autowired
@@ -163,7 +166,8 @@ public class BooksImpl implements Books {
     book.setFlag(true);
   }
 }
- 
+```
+
 
 해당 코드는 Books 인터페이스를 이용하여 BooksProxy 인스턴스를 주입할 수 있도록 유도합니다.
 
