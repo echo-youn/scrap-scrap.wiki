@@ -194,6 +194,7 @@ public class BooksImpl implements Books {
 
 # JPA RR and JPA Propagation (1)
 https://jojoldu.tistory.com/515
+https://oingdaddy.tistory.com/28
 
 # Dirty Checking
 https://jojoldu.tistory.com/415
