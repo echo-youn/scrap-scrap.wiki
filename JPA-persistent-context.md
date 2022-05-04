@@ -75,4 +75,5 @@ ALL 설정 -> 데이터에 아무런 변화가 없음.. 로그에도 delete 쿼�
 ALL, orphanRemoval true -> filter된 자식 엔티티만 삭제처리 됨..
 
 orphanRemoval true -> 아무 변화 없음. 부모를 삭제하면? -> 예상대로 부모가 삭제되니 자식도 다 삭제됨.
+
 ---
