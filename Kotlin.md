@@ -9,6 +9,7 @@ reduce는 초기값을 설정하지 않아서 Empty Collection을 수행하게�
 ## Data Class X @Entity
 `data class`에 `@Entity` 적용하기 위해선 아래 옵션 추가해야함.
 
+### gradle
 ```
 
 plugins {
@@ -26,4 +27,27 @@ noArg {
 	annotation("javax.persistence.MappedSuperclass")
 }
 
+```
+
+### Maven
+```
+<plugin>
+    <artifactId>kotlin-maven-plugin</artifactId>
+    <groupId>org.jetbrains.kotlin</groupId>
+    <version>1.2.30</version>
+    <configuration>
+        <compilerPlugins>
+        <plugin>jpa</plugin>
+        </compilerPlugins>
+        <jvmTarget>1.8</jvmTarget>
+    </configuration>
+    <dependencies>
+        <dependency>
+        <groupId>org.jetbrains.kotlin</groupId>
+        <artifactId>kotlin-maven-noarg</artifactId>
+        <version>1.2.30</version>
+        </dependency>
+    </dependencies>
+    <!--...-->
+</plugin>
 ```
